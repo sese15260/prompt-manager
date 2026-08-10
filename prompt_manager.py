@@ -205,6 +205,37 @@ def show_detail():
     print(prompt["content"])
     print("─" * 30)
 
+# 즐겨찾기 관리
+def manage_favorite():
+    print("\n=== 즐겨찾기 관리 ===")
+
+    if not prompts:
+        print("등록된 프롬프트가 없습니다.")
+        return
+
+    while True:
+        number = input("프롬프트 번호 입력: ").strip()
+
+        if number.isdigit():
+            index = int(number) - 1
+
+            if 0 <= index < len(prompts):
+                prompt = prompts[index]
+
+                if prompt["favorite"]:
+                    prompt["favorite"] = False
+                    print(
+                        f"'{prompt['title']}'의 즐겨찾기를 해제했습니다."
+                    )
+                else:
+                    prompt["favorite"] = True
+                    print(
+                        f"'{prompt['title']}'를 즐겨찾기에 추가했습니다."
+                    )
+
+                break
+
+        print("올바른 프롬프트 번호를 입력해주세요.")
 # 메뉴 출력
 def show_menu():
     print("\n=== 나만의 프롬프트 관리 ===")
@@ -239,6 +270,9 @@ while True:
     elif choice == "5":
         show_detail()
 
+
+    elif choice == "6":
+        manage_favorite()
 
     elif choice == "0":
         print("프로그램을 종료합니다.")
