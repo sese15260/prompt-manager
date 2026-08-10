@@ -236,6 +236,26 @@ def manage_favorite():
                 break
 
         print("올바른 프롬프트 번호를 입력해주세요.")
+
+# 즐겨찾기 목록
+def show_favorites():
+    print("\n=== 즐겨찾기 목록 ===")
+
+    found = []
+
+    for i, prompt in enumerate(prompts, 1):
+        if prompt["favorite"]:
+            print(
+                f"{i}. [{prompt['category']}] "
+                f"{prompt['title']} ⭐"
+            )
+            found.append(prompt)
+
+    if not found:
+        print("즐겨찾기한 프롬프트가 없습니다.")
+    else:
+        print(f"\n총 {len(found)}개의 즐겨찾기")
+
 # 메뉴 출력
 def show_menu():
     print("\n=== 나만의 프롬프트 관리 ===")
@@ -273,6 +293,9 @@ while True:
 
     elif choice == "6":
         manage_favorite()
+
+    elif choice == "7":
+        show_favorites()
 
     elif choice == "0":
         print("프로그램을 종료합니다.")
