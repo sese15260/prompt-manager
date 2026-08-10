@@ -172,6 +172,39 @@ def search_prompt():
     else:
         print(f"\n{len(found)}개의 프롬프트를 찾았습니다.")
 
+# 프롬프트 상세 보기
+def show_detail():
+    print("\n=== 프롬프트 상세 보기 ===")
+
+    if not prompts:
+        print("등록된 프롬프트가 없습니다.")
+        return
+
+    number = input("번호 입력: ").strip()
+
+    if not number.isdigit():
+        print("올바른 번호를 입력해주세요.")
+        return
+
+    index = int(number) - 1
+
+    if index < 0 or index >= len(prompts):
+        print("존재하지 않는 프롬프트 번호입니다.")
+        return
+
+    prompt = prompts[index]
+
+    favorite = "⭐" if prompt["favorite"] else "없음"
+
+    print("\n" + "─" * 30)
+    print(f"제목: {prompt['title']}")
+    print(f"카테고리: {prompt['category']}")
+    print(f"즐겨찾기: {favorite}")
+    print("─" * 30)
+    print("내용:")
+    print(prompt["content"])
+    print("─" * 30)
+
 # 메뉴 출력
 def show_menu():
     print("\n=== 나만의 프롬프트 관리 ===")
@@ -202,6 +235,9 @@ while True:
 
     elif choice == "4":
         search_prompt()
+
+    elif choice == "5":
+        show_detail()
 
 
     elif choice == "0":
