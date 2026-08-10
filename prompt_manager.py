@@ -98,6 +98,48 @@ def show_list():
 
     print(f"\n총 {len(prompts)}개의 프롬프트")
 
+# 카테고리별 조회
+def show_by_category():
+    print("\n=== 카테고리별 조회 ===")
+
+    categories = [
+        "텍스트 생성",
+        "이미지 생성",
+        "영상 생성",
+        "페르소나",
+        "자동화",
+        "기타"
+    ]
+
+    for i, category in enumerate(categories, 1):
+        print(f"{i}) {category}")
+
+    while True:
+        choice = input("선택: ").strip()
+
+        if choice.isdigit():
+            category_number = int(choice)
+
+            if 1 <= category_number <= len(categories):
+                selected_category = categories[category_number - 1]
+                break
+
+        print("올바른 카테고리 번호를 입력해주세요.")
+
+    print(f"\n[{selected_category}] 카테고리 프롬프트")
+
+    found = []
+
+    for i, prompt in enumerate(prompts, 1):
+        if prompt["category"] == selected_category:
+            favorite = " ⭐" if prompt["favorite"] else ""
+            print(f"{i}. {prompt['title']}{favorite}")
+            found.append(prompt)
+
+    if not found:
+        print("해당 카테고리에 등록된 프롬프트가 없습니다.")
+    else:
+        print(f"\n총 {len(found)}개의 프롬프트")
 
 # 메뉴 출력
 def show_menu():
@@ -123,6 +165,9 @@ while True:
 
     elif choice == "2":
         show_list()
+
+    elif choice == "3":
+        show_by_category()
 
     elif choice == "0":
         print("프로그램을 종료합니다.")
