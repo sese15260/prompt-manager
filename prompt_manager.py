@@ -80,6 +80,25 @@ def add_prompt():
     print("\n프롬프트가 추가되었습니다!")
 
 
+# 프롬프트 목록
+def show_list():
+    print("\n=== 프롬프트 목록 ===")
+
+    if not prompts:
+        print("등록된 프롬프트가 없습니다.")
+        return
+
+    for i, prompt in enumerate(prompts, 1):
+        favorite = " ⭐" if prompt["favorite"] else ""
+
+        print(
+            f"{i}. [{prompt['category']}] "
+            f"{prompt['title']}{favorite}"
+        )
+
+    print(f"\n총 {len(prompts)}개의 프롬프트")
+
+
 # 메뉴 출력
 def show_menu():
     print("\n=== 나만의 프롬프트 관리 ===")
@@ -101,6 +120,9 @@ while True:
 
     if choice == "1":
         add_prompt()
+
+    elif choice == "2":
+        show_list()
 
     elif choice == "0":
         print("프로그램을 종료합니다.")
