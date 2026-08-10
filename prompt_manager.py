@@ -21,6 +21,66 @@ prompts = [
     }
 ]
 
+
+# 프롬프트 추가
+def add_prompt():
+    print("\n=== 프롬프트 추가 ===")
+
+    while True:
+        title = input("제목: ").strip()
+
+        if title:
+            break
+
+        print("제목은 비워둘 수 없습니다. 다시 입력해주세요.")
+
+    while True:
+        content = input("내용: ").strip()
+
+        if content:
+            break
+
+        print("내용은 비워둘 수 없습니다. 다시 입력해주세요.")
+
+    categories = [
+        "텍스트 생성",
+        "이미지 생성",
+        "영상 생성",
+        "페르소나",
+        "자동화",
+        "기타"
+    ]
+
+    print("\n카테고리 선택:")
+
+    for i, category in enumerate(categories, 1):
+        print(f"{i}) {category}")
+
+    while True:
+        category_choice = input("선택: ").strip()
+
+        if category_choice.isdigit():
+            category_number = int(category_choice)
+
+            if 1 <= category_number <= len(categories):
+                category = categories[category_number - 1]
+                break
+
+        print("올바른 카테고리 번호를 입력해주세요.")
+
+    new_prompt = {
+        "title": title,
+        "content": content,
+        "category": category,
+        "favorite": False
+    }
+
+    prompts.append(new_prompt)
+
+    print("\n프롬프트가 추가되었습니다!")
+
+
+# 메뉴 출력
 def show_menu():
     print("\n=== 나만의 프롬프트 관리 ===")
     print("1. 프롬프트 추가")
@@ -33,12 +93,16 @@ def show_menu():
     print("0. 종료")
 
 
+# 프로그램 실행
 while True:
     show_menu()
 
     choice = input("선택: ")
 
-    if choice == "0":
+    if choice == "1":
+        add_prompt()
+
+    elif choice == "0":
         print("프로그램을 종료합니다.")
         break
 
