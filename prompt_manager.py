@@ -141,6 +141,37 @@ def show_by_category():
     else:
         print(f"\n총 {len(found)}개의 프롬프트")
 
+# 프롬프트 검색
+def search_prompt():
+    print("\n=== 프롬프트 검색 ===")
+
+    keyword = input("검색어: ").strip().lower()
+
+    if not keyword:
+        print("검색어를 입력해주세요.")
+        return
+
+    found = []
+
+    for i, prompt in enumerate(prompts, 1):
+        title = prompt["title"].lower()
+        content = prompt["content"].lower()
+
+        if keyword in title or keyword in content:
+            favorite = " ⭐" if prompt["favorite"] else ""
+
+            print(
+                f"{i}. [{prompt['category']}] "
+                f"{prompt['title']}{favorite}"
+            )
+
+            found.append(prompt)
+
+    if not found:
+        print("검색 결과가 없습니다.")
+    else:
+        print(f"\n{len(found)}개의 프롬프트를 찾았습니다.")
+
 # 메뉴 출력
 def show_menu():
     print("\n=== 나만의 프롬프트 관리 ===")
@@ -168,6 +199,10 @@ while True:
 
     elif choice == "3":
         show_by_category()
+
+    elif choice == "4":
+        search_prompt()
+
 
     elif choice == "0":
         print("프로그램을 종료합니다.")
